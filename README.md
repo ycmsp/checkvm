@@ -92,42 +92,8 @@ VmDetectionSummary DetectVm();
 
 ## 三、调用示例
 
-### C++（用导入库，隐式链接）
 
-```cpp
-#include <stdio.h>
-#include "checkvm.h"
-
-#pragma comment(lib, "checkvm.lib")    // 链接时自动找 checkvm-x64.dll
-
-int main() {
-    // 方式 1：简单版
-    int isVm = IsVirtualMachine();
-    if (isVm == 1)      printf("虚拟机\n");
-    else if (isVm == 0) printf("物理机\n");
-    else                printf("检测失败\n");
-
-    // 方式 2：详细版
-    int isVm2, c1, c2, c3, c4, c5;
-    char json[512] = {0};
-    int ret = DetectVmEx(&isVm2, &c1, &c2, &c3, &c4, &c5, json, sizeof(json));
-    if (ret == 0) {
-        printf("结果: %s\n", isVm2 ? "虚拟机" : "物理机");
-        printf("条件: C1=%d C2=%d C3=%d C4=%d C5=%d\n", c1, c2, c3, c4, c5);
-        printf("JSON: %s\n", json);
-    }
-    return 0;
-}
-```
-
-**编译命令（MSVC）：**
-```
-cl /EHsc main.cpp checkvm.lib
-```
-
----
-
-### C++（动态加载，无 .lib 也能用）
+### C++（动态加载）
 
 ```cpp
 #include <windows.h>
